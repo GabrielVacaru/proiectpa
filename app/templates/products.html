@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Produse{% endblock %}
+
+{% block content %}
+  <h1>Gestionare Produse</h1>
+  <ul>
+    {% for product in products %}
+      <li>
+        {{ product.name }} : {{ product.description }} : ${{ product.price }} : {{ product.updated_at }}
+    </li>
+    {% endfor %}
+  </ul>
+{% endblock %}
