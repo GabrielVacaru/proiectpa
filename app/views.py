@@ -7,3 +7,12 @@ def home(request):
 def products(request):
     items = Product.objects.all()
     return render(request, 'products.html', {'products': items})
+
+def receptie(request):
+    return render(request, 'receptie.html')
+
+def inventar(request):
+    return render(request, 'inventar.html')
+
+def consum(request):
+    return render(request, 'consum.html')
