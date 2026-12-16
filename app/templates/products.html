@@ -3,7 +3,7 @@
 {% block title %}Produse{% endblock %}
 
 {% block content %}
-  <h1>Gestionare Produse</h1>
+  <h1>Listă Produse</h1>
   <table class="table table-striped">
     <thead>
       <tr>
@@ -20,7 +20,7 @@
           <td>{{ product.name }}</td>
           <td>{{ product.quantity }}</td>
           <td>{{ product.description }}</td>
-          <td>${{ product.price }}</td>
+          <td>{{ product.price }} RON</td>
           <td>{{ product.updated_at }}</td>
         </tr>
       {% endfor %}
