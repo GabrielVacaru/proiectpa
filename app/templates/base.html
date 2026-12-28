@@ -59,6 +59,21 @@
             font-size: 1.2rem;
             font-weight: bold;
         }
+
+        .table-products-header th a, .table-products-header th  {
+            text-decoration: none;
+            color: #000000;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+        .table-products-header th a.active-sort {
+            font-style: italic;
+            color: #0d6efd;
+        }
+        .table-products-header th a.active-sort span {
+            font-size: 1.2rem;
+        }
     </style>
 
     {% block extra_css %}{% endblock %}
@@ -120,10 +135,10 @@
                     Inventar
                 </a>
 
-                <a class="nav-link {% if request.resolver_match.url_name == 'consum' %}active{% endif %}"
-                  href="{% url 'consum' %}">
+                <a class="nav-link {% if request.resolver_match.url_name == 'rapoarte' %}active{% endif %}"
+                  href="{% url 'rapoarte' %}">
                     <i class="bi bi-calculator"></i>
-                    Calcul Consum
+                    Rapoarte
                 </a>
 
             </nav>

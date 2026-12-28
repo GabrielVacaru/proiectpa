@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Adaugă produs{% endblock %}
+
+{% block content %}
+
+<h1>Adaugă produs</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary">
+        Salvează
+    </button>
+
+    <a href="{% url 'products' %}" class="btn btn-secondary">
+        Anulează
+    </a>
+
+</form>
+
+{% endblock %}

@@ -3,27 +3,133 @@
 {% block title %}Produse{% endblock %}
 
 {% block content %}
-  <h1>Listă Produse</h1>
-  <table class="table table-striped">
+
+<h1>Listă Produse</h1>
+
+<a href="{% url 'add_product' %}" class="btn btn-primary mb-3">
+    + Adaugă produs
+</a>
+
+<!-- Bara de căutare -->
+<form method="GET" class="mb-3">
+    <input type="hidden" name="sort" value="{{ sort }}">
+    <input type="hidden" name="direction" value="{{ direction }}">
+
+    <div class="input-group">
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Caută produse..."
+            value="{{ search }}"
+        >
+
+        <button type="submit" class="btn btn-outline-primary">
+            Caută
+        </button>
+    </div>
+</form>
+
+<table class="table table-striped table-hover">
+
     <thead>
-      <tr>
-        <th>Nume</th>
-        <th>Cantitate</th>
-        <th>Descriere</th>
-        <th>Pret</th>
-        <th>Data Actualizarii</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for product in products %}
-        <tr>
-          <td>{{ product.name }}</td>
-          <td>{{ product.quantity }}</td>
-          <td>{{ product.description }}</td>
-          <td>{{ product.price }} RON</td>
-          <td>{{ product.updated_at }}</td>
+        <tr class="table-products-header">
+            <th>
+                <a href="?search={{ search|urlencode }}&sort=name&direction={% if sort == 'name' and direction == 'asc' %}desc{% else %}asc{% endif %}" 
+                class="{% if sort == 'name' %}active-sort{% endif %}">
+                    Nume
+                    {% if sort == 'name' %}
+                        {% if direction == 'asc' %}<span>↑</span>{% else %}<span>↓</span>{% endif %}
+                    {% endif %}
+                </a>
+            </th>
+
+            <th>
+                <a href="?search={{ search|urlencode }}&sort=category__name&direction={% if sort == 'category__name' and direction == 'asc' %}desc{% else %}asc{% endif %}"
+                class="{% if sort == 'category__name' %}active-sort{% endif %}">
+                    Categorie
+                    {% if sort == 'category__name' %}
+                        {% if direction == 'asc' %}<span>↑</span>{% else %}<span>↓</span>{% endif %}
+                    {% endif %}
+                </a>
+            </th>
+
+            <th>
+                <a href="?search={{ search|urlencode }}&sort=quantity&direction={% if sort == 'quantity' and direction == 'asc' %}desc{% else %}asc{% endif %}"
+                class="{% if sort == 'quantity' %}active-sort{% endif %}">
+                    Cantitate
+                    {% if sort == 'quantity' %}
+                        {% if direction == 'asc' %}<span>↑</span>{% else %}<span>↓</span>{% endif %}  
+                    {% endif %}
+                </a>
+            </th>
+
+            <th>
+                <a href="?search={{ search|urlencode }}&sort=unit&direction={% if sort == 'unit' and direction == 'asc' %}desc{% else %}asc{% endif %}"
+                class="{% if sort == 'unit' %}active-sort{% endif %}">
+                    Unitate
+                    {% if sort == 'unit' %}
+                        {% if direction == 'asc' %}<span>↑</span>{% else %}<span>↓</span>{% endif %}
+                    {% endif %}
+                </a>
+            </th>
+
+            <th>
+                <a href="?search={{ search|urlencode }}&sort=min_quantity&direction={% if sort == 'min_quantity' and direction == 'asc' %}desc{% else %}asc{% endif %}"
+                class="{% if sort == 'min_quantity' %}active-sort{% endif %}">
+                    Stoc minim
+                    {% if sort == 'min_quantity' %}
+                        {% if direction == 'asc' %}<span>↑</span>{% else %}<span>↓</span>{% endif %}
+                    {% endif %}
+                </a>
+            </th>
+
+            <th>Descriere</th>
+
+            <th>
+                <a href="?search={{ search|urlencode }}&sort=updated_at&direction={% if sort == 'updated_at' and direction == 'asc' %}desc{% else %}asc{% endif %}"
+                class="{% if sort == 'updated_at' %}active-sort{% endif %}">
+                    Data actualizării
+                    {% if sort == 'updated_at' %}
+                        {% if direction == 'asc' %}<span>↑</span>{% else %}<span>↓</span>{% endif %}
+                    {% endif %}
+                </a>
+            </th>
+
+            <th>Acțiuni</th>
         </tr>
-      {% endfor %}
+    </thead>
+
+    <tbody>
+        {% for product in products %}
+            <tr {% if product.is_low_stock %}class="table-danger"{% endif %}>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category|default:"-" }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>{{ product.unit }}</td>
+                <td>{{ product.min_quantity }}</td>
+                <td>{{ product.description }}</td>
+                <td>{{ product.updated_at|date:"d.m.Y H:i" }}</td>
+                <td>
+                  <form method="POST"
+                        action="{% url 'delete_product' product.id %}"
+                        onsubmit="return confirm('Sigur dorești să ștergi produsul {{ product.name|escapejs }}?');">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-danger btn-sm">
+                          Șterge
+                      </button>
+                  </form>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">
+                    Nu există produse.
+                </td>
+            </tr>
+        {% endfor %}
     </tbody>
-  </table>
+
+</table>
+
 {% endblock %}
